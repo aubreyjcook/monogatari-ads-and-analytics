@@ -8,7 +8,15 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; script-src 'self' 'unsafe-eval' blob:; script-src-elem blob: 'self'">
+    <!--
+      The Content-Security-Policy below allows the Google domains used by
+      Google Analytics (googletagmanager.com) and Google AdSense
+      (googlesyndication.com / doubleclick.net). Google's tags are loaded
+      from js/google.js with these rules; inline scripts stay blocked.
+      If you need other third-party scripts later, add their domains to
+      script-src and script-src-elem here.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; script-src 'self' 'unsafe-eval' blob: https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://securepubads.g.doubleclick.net; script-src-elem blob: 'self' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://securepubads.g.doubleclick.net; frame-src 'self' https://googleads.g.doubleclick.net https://securepubads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com; connect-src 'self' https:; object-src 'none'; base-uri 'self'">
     <meta name="description" content=""> <!--Page description. No longer than 155 characters.-->
     <meta name="keywords" content="">
     <meta name="author" content=""> <!--Name of the author.-->
@@ -80,11 +88,15 @@
     <!-- Debug Library. Remove this file for release builds -->
     <script src="./engine/debug/debug.js"></script>
 
-        <!-- Monogatari JavaScript Libraries -->
+    <!-- Monogatari JavaScript Libraries -->
     <script src="./engine/core/monogatari.js"></script>
     <script src="./js/options.js"></script>
     <script src="./js/storage.js"></script>
     <script src="./js/script.js"></script>
+
+    <!-- Google Analytics and AdSense (see js/google.js for the configuration) -->
+    <script src="./js/google.js"></script>
+
     <script src="./js/main.js"></script>
   </head>
 

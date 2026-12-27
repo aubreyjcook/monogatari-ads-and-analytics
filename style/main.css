@@ -241,3 +241,87 @@ input[type=range]::-ms-fill-upper {
 @media screen and (min-width: 500em) {
 
 }
+
+/**
+ * ===========================
+ * Google AdSense and Consent
+ * ===========================
+ * The banner ad (created by js/google.js) is only visible while the main menu
+ * or the language selection screen is active: ads never cover the gameplay.
+ * The consent banner stays on top until the player chooses.
+ **/
+
+/* Manual responsive ad banner */
+#google-ad {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: none;
+  width: min(100% - 20px, 728px);
+  min-height: 90px;
+}
+
+#google-ad ins {
+  width: 100%;
+}
+
+#monogatari:has([data-screen="main"].active) #google-ad,
+#monogatari:has([data-screen="language-selection"].active) #google-ad {
+  display: block;
+}
+
+/* Consent banner */
+#google-consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  background: #212121;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
+}
+
+#google-consent p {
+  flex: 1 1 260px;
+  max-width: 800px;
+  margin: 0;
+}
+
+#google-consent a {
+  color: #9db8e0;
+}
+
+#google-consent-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#google-consent button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#google-consent-accept {
+  background: #2e7d32;
+  color: #ffffff;
+}
+
+#google-consent-decline {
+  background: #555555;
+  color: #ffffff;
+}
