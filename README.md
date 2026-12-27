@@ -107,6 +107,54 @@ If you add other third-party scripts later, extend `script-src`/`script-src-elem
 their domains. Google's tags themselves are loaded by [`js/google.js`](js/google.js), so
 inline scripts stay blocked.
 
+## 6. Feedback & Share screen
+
+A **"Feedback & Share"** screen is registered as a native Monogatari screen and gets a
+button on the main menu. It offers:
+
+- a **5-star rating** of the player's experience;
+- a **feedback form** with an optional email field (`you@example.com (optional)`
+  placeholder);
+- **share buttons** so players can promote the game on external social media (X,
+  Facebook, Reddit, WhatsApp, Telegram, copy link);
+- optional **"Follow us" links** to your own social profiles.
+
+Configure it in [`js/feedback.js`](js/feedback.js):
+
+```js
+const FEEDBACK = {
+  'SERVICE': 'mailto',       // 'formspree' | 'web3forms' | 'custom' | 'mailto'
+  'ID': '',                  // Formspree form id / Web3Forms access key
+  'ENDPOINT': '',            // your own JSON endpoint (SERVICE: 'custom')
+  'RECIPIENT_EMAIL': '',     // mailto target (SERVICE: 'mailto')
+  'SHARE': { 'URL': '', 'TITLE': '', 'TAGLINE': 'Check out this visual novel!',
+             'HASHTAGS': ['visualnovel', 'indiegame'] },
+  'SOCIAL': {                // "Follow us" links; empty = hidden
+    'x': '', 'facebook': '', 'reddit': '',
+    'discord': '', 'itchio': '', 'youtube': '',
+  },
+};
+```
+
+**Where does the feedback go?** Pick one:
+
+- `'formspree'` (recommended, no backend): create a free form at
+  [formspree.io](https://formspree.io), then set `ID` to your form id. Feedback arrives
+  in your inbox as email.
+- `'web3forms'`: create an access key at [web3forms.com](https://web3forms.com) and put it
+  in `ID`.
+- `'custom'`: point `ENDPOINT` at your own URL that accepts a JSON POST
+  (`{ rating, email, message, game, version, page }`).
+- `'mailto'` (default, zero setup): opens the player's email app with the rating and
+  feedback pre-filled. Good for testing; less smooth for players.
+
+`SHARE.URL`/`SHARE.TITLE` fall back to the game's name and the page's current URL, so
+sharing works even on an itch.io page or any other host you deploy to. Social profile
+links appear only for the networks you fill in.
+
+Feedback and sharing send Analytics events when GA4 is configured: `feedback_submitted`
+(with the rating) and `share_click` (with the network).
+
 ## 7. Development and building
 
 ```sh

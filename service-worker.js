@@ -37,6 +37,8 @@ const FILES = [
   'js/options.js',
   'js/storage.js',
   'js/script.js',
+  'js/google.js',
+  'js/feedback.js',
   'js/main.js',
 
   // App Images
